@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Kao Asia 分詞構文マスター V2-Android Pro（100問＆音声最適化版）</title>
+<style>
+  :root {
+    --primary: #008a5e;
+    --primary-light: #e6f4ef;
+    --primary-dark: #006645;
+    --accent: #e63946;
+    --bg: #f2f6f4;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --bad: #dc2626;
+    --radius: 16px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(82px + var(--safe-bottom));
+    overscroll-behavior-y: contain;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--primary); color: #fff; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .brand h1 { font-size: 14.5px; margin: 0; line-height: 1.2; }
+  .brand small { font-size: 10.5px; color: var(--muted); }
+  select.day-select {
+    min-height: 38px;
+    padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--primary);
+    background: var(--primary-light); color: var(--primary-dark);
+    font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 15px;
+    margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border);
+  }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark);
+  }
+  .badge-day { background: #e0f2fe; color: #0369a1; }
+  .badge-status { background: #fef3c7; color: #92400e; }
+  .en-sentence { font-size: 19.5px; font-weight: 700; line-height: 1.55; margin: 10px 0 8px; word-break: break-word; }
+  .highlight-part {
+    color: var(--primary-dark); background: var(--primary-light);
+    border-bottom: 2px solid var(--primary); padding: 1px 4px; border-radius: 4px;
+  }
+  .masked {
+    color: transparent !important; background: #cbd5e1 !important;
+    border-radius: 4px; user-select: none; cursor: pointer;
+  }
+  .ja-text { font-size: 14px; color: #334155; margin: 4px 0 10px; line-height: 1.55; font-weight: 500; }
+  .toggle-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; font-size: 12.5px; color: #475569; margin-top: 8px;
+  }
+  .btn {
+    min-height: 46px;
+    border: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .08s, opacity .15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-danger { background: var(--accent); color: #fff; }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+  .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+
+  .player {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #f8fafc; padding: 10px 12px; border-radius: 16px;
+    border: 1px solid var(--border); margin-top: 10px;
+  }
+  .play-btn {
+    width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff;
+    border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 138, 94, 0.25);
+  }
+  .play-btn:active { transform: scale(0.95); }
+  .rate-btn {
+    min-height: 42px; padding: 8px 12px; border-radius: 999px; background: #fff;
+    border: 1px solid var(--border); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .audio-status { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  .vk-box {
+    border: 2px solid var(--primary);
+    background: linear-gradient(180deg, #f0fdf8 0%, #ffffff 100%);
+  }
+  .vk-input {
+    width: 100%; padding: 13px; border-radius: 14px;
+    border: 2px solid #94a3b8; font-size: 16px; line-height: 1.45;
+    font-family: inherit; resize: none; background: #fff; color: var(--text);
+  }
+  .vk-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 138, 94, 0.16);
+  }
+  .vk-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 9px; }
+
+  .result-box {
+    margin-top: 10px; padding: 12px; border-radius: 12px; background: #f8fafc;
+    border: 1.5px solid var(--border); font-size: 13.5px; line-height: 1.55;
+  }
+  .word-ok { color: var(--ok); font-weight: 700; }
+  .word-ng { color: var(--bad); font-weight: 700; text-decoration: underline; }
+  .warn-box {
+    margin-top: 8px; padding: 11px; border-radius: 12px; background: #fefce8;
+    border: 1px solid #fde047; color: #854d0e; font-size: 12.5px; line-height: 1.5;
+  }
+
+  .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .conf-btn {
+    min-height: 52px; padding: 10px 6px; border-radius: 12px; border: 1.5px solid var(--border);
+    font-weight: 700; font-size: 13px; cursor: pointer; background: #fff;
+    transition: transform .1s, box-shadow .15s;
+  }
+  .conf-btn.again { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .conf-btn.unsure { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .conf-btn.perfect { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+  .conf-btn.recommended { box-shadow: 0 0 0 3px rgba(0, 138, 94, 0.38); transform: scale(1.03); }
+
+  .meter-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); transition: width 0.08s linear; }
+  .prog-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.3s ease; }
+  audio#inlineAudio { width: 100%; margin-top: 8px; height: 40px; }
+
+  .quiz-opt {
+    width: 100%; min-height: 48px; text-align: left; padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: #fff; font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-bottom: 8px;
+  }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 6px; text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .day-list { display: flex; flex-direction: column; gap: 8px; }
+  .day-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: #f8fafc; cursor: pointer;
+  }
+
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 6px 4px calc(6px + var(--safe-bottom)); z-index: 40;
+  }
+  nav.bottom-nav button {
+    flex: 1; min-height: 48px; background: none; border: none; font-size: 11px; color: var(--muted); font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+  }
+  nav.bottom-nav button.active { color: var(--primary); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+</style>
+<script>
+(function(){
+  try {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#008a5e"/><text x="96" y="128" font-size="104" font-weight="800" text-anchor="middle" fill="#ffffff" font-family="sans-serif">K</text></svg>';
+    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const manifest = {
+      name: 'Kao Asia 分詞構文マスター V2-Android',
+      short_name: 'Kao分詞100',
+      start_url: './',
+      display: 'standalone',
+      background_color: '#f2f6f4',
+      theme_color: '#008a5e',
+      icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+    const theme = document.createElement('meta');
+    theme.name = 'theme-color';
+    theme.content = '#008a5e';
+    document.head.appendChild(theme);
+  } catch(e) {}
+})();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">K</div>
+    <div>
+      <h1>Kao Asia 分詞構文マスター</h1>
+      <small>V2-Android Pro・100問＋音声最適化</small>
+    </div>
+  </div>
+  <select id="daySelect" class="day-select"></select>
+</header>
+
+<main>
+  <!-- Tab 1: インプット (V2コア) -->
+  <section id="tab-input" class="tab-panel active">
+    <div class="card">
+      <div class="row between">
+        <div class="row">
+          <span class="badge badge-day" id="inDay">Day 1</span>
+          <span class="badge" id="inCat">マーケティング・販促</span>
+        </div>
+        <span class="badge badge-status" id="inDoneBadge">未学習</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;" id="inIdx">1 / 100</div>
+
+      <div id="inEn" class="en-sentence"></div>
+      <p id="inJa" class="ja-text"></p>
+
+      <div class="toggle-box" onclick="toggleOrigin()">
+        <strong>💡 元の長い文（接続詞＋SV）を見る / 隠す</strong>
+        <div id="inOriginText" style="display:none;margin-top:6px;color:#0f172a;font-weight:600;"></div>
+      </div>
+
+      <div id="inAudioStatus" class="audio-status">待機中（▶で英語音声を再生）</div>
+      <div class="player">
+        <button class="btn btn-outline btn-sm" onclick="moveItem(-1)">‹ 前へ</button>
+        <button class="rate-btn" id="inRateBtn" onclick="cycleRate()">1.0x</button>
+        <button class="play-btn" id="inPlayBtn" onclick="toggleSpeakCurrent()" aria-label="音声再生">▶</button>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('shadow')">練習へ →</button>
+        <button class="btn btn-outline btn-sm" onclick="moveItem(1)">次へ ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2: 4択クイズ (V2コア) -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px;">
+        <span class="badge" id="quizCat">マーケティング・販促</span>
+        <span style="font-size:12px;font-weight:700;color:var(--primary-dark);" id="quizStreak">コンボ: 0</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">空欄に入る最適な分詞表現を選んでください</div>
+      <div class="en-sentence" id="quizPrompt"></div>
+      <p class="ja-text" id="quizJa"></p>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback"></div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="speakText(currentQuizItem().en)">▶ 音声を聞く</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="nextQuiz()">次の問題 ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: シャドウイング＆自己採点 (Android超最適化) -->
+  <section id="tab-shadow" class="tab-panel">
+    <div class="card">
+      <div class="row between">
+        <div class="row">
+          <span class="badge badge-day" id="shDay">Day 1</span>
+          <span class="badge" id="shCat">マーケティング・販促</span>
+        </div>
+        <span style="font-size:12px;color:var(--muted);" id="shIdx">1 / 100</span>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" onclick="setMask('none')">全文</button>
+        <button class="btn btn-outline btn-sm" onclick="setMask('part')">分詞隠し</button>
+        <button class="btn btn-outline btn-sm" onclick="setMask('all')">全隠し</button>
+      </div>
+
+      <div id="shEn" class="en-sentence"></div>
+      <p id="shJa" class="ja-text"></p>
+
+      <div id="shAudioStatus" class="audio-status">待機中（▶でお手本再生）</div>
+      <div class="player">
+        <button class="btn btn-outline btn-sm" onclick="moveItem(-1)">‹</button>
+        <button class="rate-btn" id="shRateBtn" onclick="cycleRate()">1.0x</button>
+        <button class="play-btn" id="shPlayBtn" onclick="toggleSpeakCurrent()" aria-label="お手本再生">▶</button>
+        <button class="rate-btn" id="shLoopBtn" onclick="toggleLoop()">🔁 OFF</button>
+        <button class="btn btn-outline btn-sm" onclick="moveItem(1)">›</button>
+      </div>
+    </div>
+
+    <div class="card vk-box">
+      <div style="font-size:12.5px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">
+        ⌨️ 音声キーボード採点（入力欄タップ → マイク🎤で発話 → Enter）
+      </div>
+      <textarea id="vkInput" class="vk-input" rows="2" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false"
+        placeholder="ここにGboard等の音声入力で英語を入力..."></textarea>
+      <div class="vk-actions">
+        <button class="btn btn-primary" onclick="evaluateVkInput()">✅ 採点する</button>
+        <button class="btn btn-outline" onclick="clearVkInput()">クリア</button>
+      </div>
+      <div id="evalResult"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">🎙️ 声の録音・聴き比べ（音声入力と排他制御）</div>
+      <div class="row">
+        <button id="btnRec" class="btn btn-outline btn-sm" style="flex:1;" onclick="toggleRecording()">🔴 自分の声を録音</button>
+        <button id="btnWebSpeech" class="btn btn-outline btn-sm" style="flex:1;" onclick="startWebSpeechCheck()">🎤 ブラウザ直接認識</button>
+      </div>
+      <div id="meterSection" style="display:none;margin-top:8px;">
+        <div class="meter-wrap"><div id="micMeter" class="meter-bar"></div></div>
+      </div>
+      <div id="speechLiveBox" style="display:none;" class="toggle-box"></div>
+      <div id="playbackBox" style="display:none;margin-top:10px;">
+        <div class="row">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="playMyRecording()">▶ 自分の声</button>
+          <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="toggleSpeakCurrent()">▶ お手本</button>
+        </div>
+        <audio id="inlineAudio" controls playsinline></audio>
+      </div>
+    </div>
+
+    <div class="conf-grid">
+      <button class="conf-btn again" id="btnAgain" onclick="markConfidence('again')">もう一回<br><small>今日</small></button>
+      <button class="conf-btn unsure" id="btnUnsure" onclick="markConfidence('unsure')">あやしい<br><small>明日</small></button>
+      <button class="conf-btn perfect" id="btnPerfect" onclick="markConfidence('perfect')">完璧！<br><small>3日後</small></button>
+    </div>
+  </section>
+
+  <!-- Tab 4: 進捗ダッシュボード (V2コア ＋ バックアップ) -->
+  <section id="tab-dash" class="tab-panel">
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:16.5px;">📊 7日間100問 進捗ダッシュボード</h2>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-label">完了 / 100</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statPerfect">0</div>
+          <div class="stat-label">完璧！(3日後)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statAvg">-</div>
+          <div class="stat-label">平均一致率</div>
+        </div>
+      </div>
+      <div class="meter-wrap"><div id="overallBar" class="prog-bar-fill"></div></div>
+      <p id="voiceStatus" style="margin:10px 0 0;font-size:11px;color:var(--muted);"></p>
+      <p style="margin:4px 0 0;font-size:11px;color:var(--muted);">💡 https:// で開いたら Chrome メニュー「ホーム画面に追加」でアプリ化できます。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:14.5px;">🗓️ Day別ロードマップ（タップで学習へ）</h3>
+      <div id="dayRoadmap" class="day-list"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14.5px;">🎯 カテゴリ別進捗</h3>
+      <div id="catStats" style="font-size:13px;line-height:1.8;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14.5px;">💾 学習データのバックアップ / 復元</h3>
+      <div class="row">
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="exportBackup()">📋 履歴をコピー</button>
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="importBackup()">📥 履歴を復元</button>
+      </div>
+      <div id="backupMsg" style="font-size:12px;color:var(--primary-dark);margin-top:6px;"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button id="nav-input" class="active" onclick="switchTab('input')"><span>📖</span>インプット</button>
+  <button id="nav-quiz" onclick="switchTab('quiz')"><span>🎮</span>クイズ</button>
+  <button id="nav-shadow" onclick="switchTab('shadow')"><span>🗣️</span>シャドウイング</button>
+  <button id="nav-dash" onclick="switchTab('dash')"><span>📊</span>進捗</button>
+</nav>
+
+<script>
+const DAY_META = {
+  1: { title: "Day 1: 名詞 + 過去分詞/現在分詞", count: 15 },
+  2: { title: "Day 2: 付帯状況 (with / without / -ing)", count: 15 },
+  3: { title: "Day 3: 理由 (〜なので)", count: 15 },
+  4: { title: "Day 4: 時間 (〜するとき / 〜しながら)", count: 15 },
+  5: { title: "Day 5: 結果 (その結果〜した)", count: 15 },
+  6: { title: "Day 6: 条件・応用表現", count: 15 },
+  7: { title: "Day 7: 総合総仕上げ", count: 10 }
+};
+
+const RAW_ITEMS = [
+  [1,"マーケティング・販促","The campaign launched in Thailand exceeded our sales target.","launched in Thailand","タイで開始されたキャンペーンは売上目標を上回りました。","The campaign which was launched in Thailand exceeded our sales target."],
+  [1,"生産","The shipment scheduled for Friday has been delayed.","scheduled for Friday","金曜予定の出荷が遅れています。","The shipment which was scheduled for Friday has been delayed."],
+  [1,"現地法人マネジメント","The report prepared by the local team looks very solid.","prepared by the local team","現地チームが作成したレポートはとてもしっかりしています。","The report which was prepared by the local team looks very solid."],
+  [1,"マーケティング・販促","The team handling digital ads requested a larger budget.","handling digital ads","デジタル広告を担当しているチームが増額を求めました。","The team that is handling digital ads requested a larger budget."],
+  [1,"生産","Parts imported from Japan require strict customs clearance.","imported from Japan","日本から輸入された部品には厳格な通関が必要です。","Parts that are imported from Japan require strict customs clearance."],
+  [1,"現地法人マネジメント","Managers attending the regional meeting should submit slides.","attending the regional meeting","地域会議に参加するマネージャーはスライドを提出すべきです。","Managers who are attending the regional meeting should submit slides."],
+  [1,"マーケティング・販促","Samples distributed at the event received positive feedback.","distributed at the event","イベントで配布されたサンプルは好意的な反応を得ました。","Samples which were distributed at the event received positive feedback."],
+  [1,"生産","Machines operating in Plant B need routine maintenance.","operating in Plant B","第B工場で稼働している機械は定期点検が必要です。","Machines that are operating in Plant B need routine maintenance."],
+  [1,"現地法人マネジメント","The policy updated last month applies to all Asian offices.","updated last month","先月更新された方針は全アジア拠点に適用されます。","The policy which was updated last month applies to all Asian offices."],
+  [1,"マーケティング・販促","Consumers looking for gentle skincare are our core target.","looking for gentle skincare","優しいスキンケアを探している消費者が中核ターゲットです。","Consumers who are looking for gentle skincare are our core target."],
+  [1,"生産","Defects found during inspection must be reported immediately.","found during inspection","検査中に見つかった不良は直ちに報告しなければなりません。","Defects that were found during inspection must be reported immediately."],
+  [1,"現地法人マネジメント","Staff working on the Vietnam project will join tomorrow.","working on the Vietnam project","ベトナム案件に取り組むスタッフが明日参加します。","Staff who are working on the Vietnam project will join tomorrow."],
+  [1,"マーケティング・販促","The slogan chosen by HQ resonated well in Indonesia.","chosen by HQ","本社が選んだスローガンはインドネシアでよく響きました。","The slogan which was chosen by HQ resonated well in Indonesia."],
+  [1,"生産","Materials stored in Warehouse C are ready for production.","stored in Warehouse C","倉庫Cに保管されている資材は生産準備が整っています。","Materials that are stored in Warehouse C are ready for production."],
+  [1,"現地法人マネジメント","KPIs agreed at the kick-off meeting will be reviewed monthly.","agreed at the kick-off meeting","キックオフで合意したKPIは毎月レビューします。","KPIs which were agreed at the kick-off meeting will be reviewed monthly."],
+  [2,"現地法人マネジメント","We cannot proceed without getting approval from HQ.","without getting approval","本社の承認を得ずに進めることはできません。","We cannot proceed if we do not get approval from HQ."],
+  [2,"生産","The team ran the line with the new settings applied.","with the new settings applied","チームは新しい設定を適用した状態でラインを稼働させました。","The team ran the line while the new settings were applied."],
+  [2,"マーケティング・販促","She presented the plan keeping the local culture in mind.","keeping the local culture in mind","彼女は現地文化を念頭に置いて計画を発表しました。","She presented the plan while she kept the local culture in mind."],
+  [2,"生産","We shipped the urgent order with all labels double-checked.","with all labels double-checked","すべてのラベルを再確認した状態で緊急注文を出荷しました。","We shipped the urgent order after all labels were double-checked."],
+  [2,"現地法人マネジメント","He left the meeting without confirming the final deadline.","without confirming the final deadline","彼は最終期限を確認しないまま会議を退出しました。","He left the meeting and he did not confirm the final deadline."],
+  [2,"マーケティング・販促","We improved conversion rates keeping the ad spend flat.","keeping the ad spend flat","広告費を横ばいに保ったまま転換率を改善しました。","We improved conversion rates while keeping the ad spend flat."],
+  [2,"生産","Operators worked safely wearing protective gear.","wearing protective gear","作業員は保護具を着用しながら安全に作業しました。","Operators worked safely while they were wearing protective gear."],
+  [2,"現地法人マネジメント","They launched the pilot with a small budget allocated.","with a small budget allocated","少額の予算を割り当てた状態でパイロットを開始しました。","They launched the pilot after a small budget was allocated."],
+  [2,"マーケティング・販促","We cannot win market share without understanding local needs.","without understanding local needs","現地ニーズを理解せずに市場シェアを獲ることはできません。","We cannot win market share unless we understand local needs."],
+  [2,"生産","The factory stopped production with the conveyor belt broken.","with the conveyor belt broken","コンベアベルトが故障したまま工場は生産を止めました。","The factory stopped production because the conveyor belt was broken."],
+  [2,"現地法人マネジメント","We reviewed the risks using last year's sales data.","using last year's sales data","昨年の売上データを使いながらリスクを精査しました。","We reviewed the risks while we used last year's sales data."],
+  [2,"マーケティング・販促","The brand grew rapidly leveraging social media influencers.","leveraging social media influencers","そのブランドはSNSインフルエンサーを活用して急成長しました。","The brand grew rapidly while leveraging social media influencers."],
+  [2,"生産","We completed the audit without finding any major issues.","without finding any major issues","重大な問題を見つけることなく監査を終えました。","We completed the audit and did not find any major issues."],
+  [2,"現地法人マネジメント","She led the discussion encouraging everyone to speak up.","encouraging everyone to speak up","彼女は全員の発言を促しながら議論を主導しました。","She led the discussion while she encouraged everyone to speak up."],
+  [2,"マーケティング・販促","We ran the promo with the retail displays fully stocked.","with the retail displays fully stocked","店頭陳列を満タンにした状態で販促を実施しました。","We ran the promo while the retail displays were fully stocked."],
+  [3,"生産","Facing a shortage of raw materials, we adjusted the schedule.","Facing a shortage of raw materials","原材料不足に直面しているため、スケジュールを調整しました。","Because we were facing a shortage of raw materials, we adjusted the schedule."],
+  [3,"マーケティング・販促","Targeting young families, the new detergent became a hit.","Targeting young families","若い家族層をターゲットにしたため、新洗剤はヒットしました。","Because it targeted young families, the new detergent became a hit."],
+  [3,"現地法人マネジメント","Being familiar with the market, she led the localization.","Being familiar with the market","市場に詳しいため、彼女がローカライズを主導しました。","Because she is familiar with the market, she led the localization."],
+  [3,"生産","Seeing high demand in Vietnam, we expanded Plant A.","Seeing high demand in Vietnam","ベトナムの需要が高いのを見て、第A工場を拡張しました。","Because we saw high demand in Vietnam, we expanded Plant A."],
+  [3,"マーケティング・販促","Lacking brand awareness, we focused on TV commercials first.","Lacking brand awareness","ブランド認知が不足しているため、まずTVCMに注力しました。","Because we lacked brand awareness, we focused on TV commercials first."],
+  [3,"現地法人マネジメント","Having limited resources, we prioritized key retail channels.","Having limited resources","リソースが限られているため、主要小売チャネルを優先しました。","Because we had limited resources, we prioritized key retail channels."],
+  [3,"生産","Expecting a typhoon, we moved the shipment forward.","Expecting a typhoon","台風が予想されるため、出荷を前倒ししました。","Because we expected a typhoon, we moved the shipment forward."],
+  [3,"マーケティング・販促","Knowing the competitors' pricing, we offered a bundle deal.","Knowing the competitors' pricing","競合の価格を知っていたため、セット割を提案しました。","Because we knew the competitors' pricing, we offered a bundle deal."],
+  [3,"現地法人マネジメント","Not knowing the local regulation, we consulted legal experts.","Not knowing the local regulation","現地規制を知らなかったため、法務専門家に相談しました。","Because we did not know the local regulation, we consulted legal experts."],
+  [3,"生産","Running low on packaging film, we placed an emergency order.","Running low on packaging film","包装フィルムが不足してきたため、緊急発注しました。","Because we were running low on packaging film, we placed an emergency order."],
+  [3,"マーケティング・販促","Receiving strong pre-orders, we increased initial stock.","Receiving strong pre-orders","好調な先行予約を受け、初期在庫を増やしました。","Because we received strong pre-orders, we increased initial stock."],
+  [3,"現地法人マネジメント","Wanting to align early, I invited the regional director.","Wanting to align early","早めに認識を合わせたかったため、地域本部長を招きました。","Because I wanted to align early, I invited the regional director."],
+  [3,"生産","Located near the port, the factory saves logistics costs.","Located near the port","港の近くに位置しているため、工場は物流費を削減できます。","Because it is located near the port, the factory saves logistics costs."],
+  [3,"マーケティング・販促","Backed by clinical data, the claim won consumer trust.","Backed by clinical data","臨床データに裏付けられているため、訴求は消費者の信頼を得ました。","Because it was backed by clinical data, the claim won consumer trust."],
+  [3,"現地法人マネジメント","Feeling confident about Q4, the team raised the forecast.","Feeling confident about Q4","Q4に自信を持っているため、チームは予測を引き上げました。","Because they felt confident about Q4, the team raised the forecast."],
+  [4,"現地法人マネジメント","Reviewing the monthly report, I noticed a gap in the forecast.","Reviewing the monthly report","月次レポートを確認中、予測とのギャップに気づきました。","When I was reviewing the monthly report, I noticed a gap in the forecast."],
+  [4,"生産","Visiting the Thailand factory, we checked the new line.","Visiting the Thailand factory","タイ工場を訪問した際、新ラインを確認しました。","When we visited the Thailand factory, we checked the new line."],
+  [4,"マーケティング・販促","Analyzing survey results, we found a shift in buyer habits.","Analyzing survey results","調査結果を分析した際、購買習慣の変化を見つけました。","When we analyzed survey results, we found a shift in buyer habits."],
+  [4,"現地法人マネジメント","Walking through the store, I saw our display was empty.","Walking through the store","店内を歩いていたとき、当社の陳列が空なのを見ました。","While I was walking through the store, I saw our display was empty."],
+  [4,"生産","Arriving at the port, the container passed customs smoothly.","Arriving at the port","港に到着した際、コンテナはスムーズに通関しました。","When it arrived at the port, the container passed customs smoothly."],
+  [4,"マーケティング・販促","Testing the new formula, we collected feedback from 50 users.","Testing the new formula","新処方をテストする際、50名のユーザーから声を集めました。","When we tested the new formula, we collected feedback from 50 users."],
+  [4,"現地法人マネジメント","Joining the weekly call, please share your top three risks.","Joining the weekly call","週次通話に参加する際は、上位3つのリスクを共有してください。","When you join the weekly call, please share your top three risks."],
+  [4,"生産","Inspecting the batch, QA detected a minor label error.","Inspecting the batch","ロットを検査しているとき、品質保証が軽微なラベル誤りを検出しました。","While QA was inspecting the batch, they detected a minor label error."],
+  [4,"マーケティング・販促","Preparing the pitch deck, I realized we need stronger visuals.","Preparing the pitch deck","提案資料を準備しながら、もっと強いビジュアルが必要だと気づきました。","While I was preparing the pitch deck, I realized we need stronger visuals."],
+  [4,"現地法人マネジメント","Entering the Indonesian market, we partnered with a local firm.","Entering the Indonesian market","インドネシア市場に参入する際、現地企業と提携しました。","When we entered the Indonesian market, we partnered with a local firm."],
+  [4,"生産","Switching to the eco-pack, we reduced plastic usage.","Switching to the eco-pack","エコパックに切り替えた際、プラスチック使用量を減らしました。","When we switched to the eco-pack, we reduced plastic usage."],
+  [4,"マーケティング・販促","Scrolling through social media, I spotted a viral trend.","Scrolling through social media","SNSをスクロールしていたとき、バズっているトレンドを見つけました。","While I was scrolling through social media, I spotted a viral trend."],
+  [4,"現地法人マネジメント","Comparing Q2 and Q3, we see steady growth in Malaysia.","Comparing Q2 and Q3","Q2とQ3を比較すると、マレーシアでの着実な成長が見られます。","When we compare Q2 and Q3, we see steady growth in Malaysia."],
+  [4,"生産","Monitoring the temperature, engineers kept the process stable.","Monitoring the temperature","温度を監視しながら、技術者は工程を安定させました。","While monitoring the temperature, engineers kept the process stable."],
+  [4,"マーケティング・販促","Speaking with retailers, we learned delivery speed matters most.","Speaking with retailers","小売店と話して、配送スピードが最重要だと分かりました。","When we spoke with retailers, we learned delivery speed matters most."],
+  [5,"マーケティング・販促","The promotion performed well, increasing our market share.","increasing our market share","販促が好調で、結果として市場シェアが伸びました。","The promotion performed well, and it increased our market share."],
+  [5,"生産","The supplier delayed delivery, causing a two-day shutdown.","causing a two-day shutdown","サプライヤーが納品を遅らせ、2日間のライン停止を招きました。","The supplier delayed delivery, and that caused a two-day shutdown."],
+  [5,"現地法人マネジメント","HQ approved the investment, allowing us to hire five staff.","allowing us to hire five staff","本社が投資を承認し、5名の採用が可能になりました。","HQ approved the investment, so we could hire five staff."],
+  [5,"マーケティング・販促","The video went viral, driving massive traffic to our site.","driving massive traffic to our site","動画がバズり、自社サイトへ大量の流入を生みました。","The video went viral, and it drove massive traffic to our site."],
+  [5,"生産","We optimized the route, cutting fuel costs by 12 percent.","cutting fuel costs by 12 percent","配送ルートを最適化し、燃料費を12%削減しました。","We optimized the route, and we cut fuel costs by 12 percent."],
+  [5,"現地法人マネジメント","Local sales dropped sharply, forcing us to revise the target.","forcing us to revise the target","現地売上が急減し、目標の見直しを余儀なくされました。","Local sales dropped sharply, which forced us to revise the target."],
+  [5,"マーケティング・販促","We simplified the packaging, making it easier to recycle.","making it easier to recycle","包装を簡素化し、リサイクルしやすくしました。","We simplified the packaging, which made it easier to recycle."],
+  [5,"生産","The motor overheated, triggering an automatic alarm.","triggering an automatic alarm","モーターが過熱し、自動アラームが作動しました。","The motor overheated, and that triggered an automatic alarm."],
+  [5,"現地法人マネジメント","The team aligned quickly, saving three weeks of lead time.","saving three weeks of lead time","チームが素早く合意し、3週間のリードタイムを短縮しました。","The team aligned quickly, and they saved three weeks of lead time."],
+  [5,"マーケティング・販促","Competitors cut prices, squeezing our gross margin.","squeezing our gross margin","競合が値下げし、粗利率が圧迫されました。","Competitors cut prices, and that squeezed our gross margin."],
+  [5,"生産","We introduced automation, boosting daily output by 20 percent.","boosting daily output by 20 percent","自動化を導入し、日産量を20%押し上げました。","We introduced automation, which boosted daily output by 20 percent."],
+  [5,"現地法人マネジメント","She shared clear KPIs, keeping everyone focused on results.","keeping everyone focused on results","彼女は明確なKPIを共有し、全員を成果に集中させました。","She shared clear KPIs, so everyone stayed focused on results."],
+  [5,"マーケティング・販促","We offered free samples, lifting repeat purchase rates.","lifting repeat purchase rates","無料サンプルを提供し、リピート購入率を上げました。","We offered free samples, which lifted repeat purchase rates."],
+  [5,"生産","Heavy rain flooded the road, blocking all outgoing trucks.","blocking all outgoing trucks","豪雨で道路が冠水し、出荷トラックがすべて足止めされました。","Heavy rain flooded the road, and it blocked all outgoing trucks."],
+  [5,"現地法人マネジメント","The merger completed smoothly, creating a stronger network.","creating a stronger network","統合が円滑に完了し、より強固なネットワークが生まれました。","The merger completed smoothly, and it created a stronger network."],
+  [6,"現地法人マネジメント","Judging from current trends, Q4 looks very promising.","Judging from current trends","現在のトレンドから判断すると、Q4は非常に有望です。","If we judge from current trends, Q4 looks very promising."],
+  [6,"マーケティング・販促","Strictly speaking, this SKU belongs to the premium tier.","Strictly speaking","厳密に言えば、このSKUはプレミアム層に属します。","If we speak strictly, this SKU belongs to the premium tier."],
+  [6,"生産","Generally speaking, lead time takes around four weeks.","Generally speaking","一般的に言って、リードタイムは約4週間かかります。","If we speak generally, lead time takes around four weeks."],
+  [6,"現地法人マネジメント","Weather permitting, the new store opens next Monday.","Weather permitting","天候が許せば、新店舗は来週月曜にオープンします。","If the weather permits, the new store opens next Monday."],
+  [6,"生産","Used properly, this machine lasts over ten years.","Used properly","適切に使用されれば、この機械は10年以上持ちます。","If it is used properly, this machine lasts over ten years."],
+  [6,"マーケティング・販促","Seen from a buyer's view, the price feels slightly high.","Seen from a buyer's view","買い手の視点から見ると、価格はやや高く感じます。","If it is seen from a buyer's view, the price feels slightly high."],
+  [6,"現地法人マネジメント","Considering the timeline, we should start hiring now.","Considering the timeline","スケジュールを考慮すると、今すぐ採用を始めるべきです。","If we consider the timeline, we should start hiring now."],
+  [6,"生産","Compared to last year, defect rates dropped significantly.","Compared to last year","昨年と比較すると、不良率は大幅に低下しました。","When it is compared to last year, defect rates dropped significantly."],
+  [6,"マーケティング・販促","Frankly speaking, the current slogan lacks impact.","Frankly speaking","率直に言うと、現在のスローガンはインパクトに欠けます。","If I speak frankly, the current slogan lacks impact."],
+  [6,"現地法人マネジメント","All things considered, Vietnam is our best launch pad.","All things considered","総合的に考慮すると、ベトナムが最適な足場です。","If all things are considered, Vietnam is our best launch pad."],
+  [6,"生産","Checked twice daily, the line keeps quality consistent.","Checked twice daily","1日2回点検されれば、ラインは品質を一定に保てます。","If it is checked twice daily, the line keeps quality consistent."],
+  [6,"マーケティング・販促","Combined with TV ads, digital reach doubled in two weeks.","Combined with TV ads","TV広告と組み合わせた結果、デジタルリーチは2週間で倍増しました。","When it was combined with TV ads, digital reach doubled in two weeks."],
+  [6,"現地法人マネジメント","Assuming no delays, we will finalize the contract Friday.","Assuming no delays","遅延がないと仮定すれば、金曜に契約を最終化します。","If we assume no delays, we will finalize the contract Friday."],
+  [6,"生産","Given the tight margin, we must reduce scrap waste.","Given the tight margin","厳しい利益率を踏まえると、廃棄ロスを減らす必要があります。","If we are given the tight margin, we must reduce scrap waste."],
+  [6,"マーケティング・販促","Speaking of promotions, the Lunar New Year plan is ready.","Speaking of promotions","販促と言えば、春節プランの準備が整っています。","If I speak of promotions, the Lunar New Year plan is ready."],
+  [7,"現地法人マネジメント","Having reviewed all Asian markets, we prioritize Thailand.","Having reviewed all Asian markets","全アジア市場を精査した結果、タイを最優先とします。","After we had reviewed all Asian markets, we prioritize Thailand."],
+  [7,"生産","Not having received the parts, we paused Assembly Line 2.","Not having received the parts","部品を受領していないため、組立ライン2を一時停止しました。","Because we had not received the parts, we paused Assembly Line 2."],
+  [7,"マーケティング・販促","Built for humid climates, this lotion gained loyal fans.","Built for humid climates","多湿な気候向けに作られているため、このローションはファンを得ました。","Because it was built for humid climates, this lotion gained loyal fans."],
+  [7,"現地法人マネジメント","We moved forward keeping risk controls firmly in place.","keeping risk controls firmly in place","リスク管理をしっかり据えたまま前進しました。","We moved forward while keeping risk controls firmly in place."],
+  [7,"生産","The audit passed smoothly, confirming our high standards.","confirming our high standards","監査は順調に通過し、当社の高い基準を裏付けました。","The audit passed smoothly, and it confirmed our high standards."],
+  [7,"マーケティング・販促","Launching online first, we tested demand with low risk.","Launching online first","まずオンラインで発売することで、低リスクで需要をテストしました。","By launching online first, we tested demand with low risk."],
+  [7,"現地法人マネジメント","Supported by HQ, the local team hit its annual goal.","Supported by HQ","本社に支えられ、現地チームは年間目標を達成しました。","Because they were supported by HQ, the local team hit its annual goal."],
+  [7,"生産","We reduced downtime with preventive checks scheduled weekly.","with preventive checks scheduled weekly","予防点検を毎週予定することで、停止時間を減らしました。","We reduced downtime while preventive checks were scheduled weekly."],
+  [7,"マーケティング・販促","Hearing customer complaints, we quickly revised the pack.","Hearing customer complaints","顧客の不満を聞き、すぐにパッケージを改訂しました。","When we heard customer complaints, we quickly revised the pack."],
+  [7,"現地法人マネジメント","Sharing weekly updates, we keep Asia and Japan aligned.","Sharing weekly updates","週次アップデートを共有することで、アジアと日本の認識を揃えています。","By sharing weekly updates, we keep Asia and Japan aligned."]
+];
+
+const ITEMS = RAW_ITEMS.map((r, i) => ({
+  id: i, day: r[0], cat: r[1], en: r[2], target: r[3], ja: r[4], origin: r[5]
+}));
+
+let state = {
+  tab: 'input',
+  dayFilter: 'all',
+  idx: 0,
+  rate: 1.0,
+  mask: 'none',
+  loop: false,
+  originOpen: false,
+  streak: 0,
+  quizIdx: 0,
+  quizAnswered: false,
+  done: JSON.parse(localStorage.getItem('kao_v2_and_done') || '{}'),
+  scores: JSON.parse(localStorage.getItem('kao_v2_and_scores') || '[]')
+};
+
+let selectedVoice = null;
+let isSpeaking = false;
+let loopTimer = null;
+
+let mediaRecorder = null;
+let audioChunks = [];
+let recordedUrl = null;
+let isRecording = false;
+let audioCtx = null;
+let meterStream = null;
+let meterRaf = null;
+let recognition = null;
+let isRecognizing = false;
+
+function buzz(ms = 20) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e) {}
+}
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  selectedVoice = voices.find(v => v.lang === 'en-US') ||
+                  voices.find(v => v.lang && v.lang.startsWith('en-')) ||
+                  voices[0];
+  const st = document.getElementById('voiceStatus');
+  if (st) st.textContent = selectedVoice ? `音声エンジン: ${selectedVoice.name} (${selectedVoice.lang})` : '音声エンジン: デフォルト';
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function getFilteredItems() {
+  if (state.dayFilter === 'review') {
+    const rev = ITEMS.filter(it => state.done[it.id] === 'again' || state.done[it.id] === 'unsure');
+    return rev.length ? rev : ITEMS;
+  }
+  return ITEMS.filter(it => state.dayFilter === 'all' || String(it.day) === String(state.dayFilter));
+}
+function currentItem() {
+  const list = getFilteredItems();
+  return list[state.idx % list.length] || ITEMS[0];
+}
+function currentQuizItem() {
+  const list = getFilteredItems();
+  return list[state.quizIdx % list.length] || ITEMS[0];
+}
+
+function stopAllAudio() {
+  if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  isSpeaking = false;
+  updatePlayButtons();
+  if (isRecording) stopRecording();
+  if (isRecognizing && recognition) {
+    try { recognition.stop(); } catch(e) {}
+    isRecognizing = false;
+  }
+}
+
+function updatePlayButtons() {
+  const icon = isSpeaking ? '■' : '▶';
+  const b1 = document.getElementById('inPlayBtn');
+  const b2 = document.getElementById('shPlayBtn');
+  const s1 = document.getElementById('inAudioStatus');
+  const s2 = document.getElementById('shAudioStatus');
+  if (b1) b1.textContent = icon;
+  if (b2) b2.textContent = icon;
+  if (s1) s1.textContent = isSpeaking ? '🔊 再生中...' : '待機中（▶で英語音声を再生）';
+  if (s2) s2.textContent = isSpeaking ? '🔊 お手本再生中...' : '待機中（▶でお手本再生）';
+}
+
+function speakText(text, onFinish) {
+  if (!('speechSynthesis' in window)) return alert('このブラウザは音声読み上げに非対応です。');
+  if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+  const synth = window.speechSynthesis;
+  const wasBusy = synth.speaking || synth.pending;
+
+  const doSpeak = () => {
+    try { synth.resume(); } catch(e) {}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    if (selectedVoice) u.voice = selectedVoice;
+    u.rate = state.rate;
+    isSpeaking = true;
+    updatePlayButtons();
+    u.onend = () => {
+      isSpeaking = false;
+      updatePlayButtons();
+      if (onFinish) onFinish();
+    };
+    u.onerror = () => {
+      isSpeaking = false;
+      updatePlayButtons();
+    };
+    synth.speak(u);
+  };
+
+  if (wasBusy) {
+    synth.cancel();
+    setTimeout(doSpeak, 60);
+  } else {
+    doSpeak();
+  }
+}
+
+function toggleSpeakCurrent() {
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  if (isSpeaking && synth && !synth.speaking && !synth.pending) isSpeaking = false;
+  if (isSpeaking) {
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+    if (synth) synth.cancel();
+    isSpeaking = false;
+    updatePlayButtons();
+    return;
+  }
+  speakText(currentItem().en, () => {
+    if (state.loop && state.tab === 'shadow') {
+      loopTimer = setTimeout(() => { if (state.loop) toggleSpeakCurrent(); }, 700);
+    }
+  });
+}
+
+function init() {
+  const sel = document.getElementById('daySelect');
+  sel.innerHTML =
+    '<option value="all">全100問</option>' +
+    '<option value="review">🔥 要復習のみ</option>' +
+    Object.keys(DAY_META).map(d => `<option value="${d}">Day ${d} (${DAY_META[d].count}問)</option>`).join('');
+  sel.onchange = () => {
+    state.dayFilter = sel.value;
+    state.idx = 0;
+    state.quizIdx = 0;
+    renderAll();
+  };
+
+  const vkInput = document.getElementById('vkInput');
+  vkInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      evaluateVkInput();
+    }
+  });
+
+  renderAll();
+}
+
+function switchTab(name) {
+  stopAllAudio();
+  state.tab = name;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  renderAll();
+}
+
+function renderAll() {
+  if (state.tab === 'input') renderInput();
+  if (state.tab === 'quiz') renderQuiz();
+  if (state.tab === 'shadow') renderShadow();
+  if (state.tab === 'dash') renderDash();
+}
+
+function formatEnWithMask(item, maskMode) {
+  const escaped = item.target.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  let html = item.en.replace(new RegExp(escaped, 'i'), m => {
+    const cls = maskMode === 'part' ? 'highlight-part masked' : 'highlight-part';
+    return `<span class="${cls}" onclick="this.classList.remove('masked')">${m}</span>`;
+  });
+  if (maskMode === 'all') {
+    html = `<span class="masked" onclick="this.classList.remove('masked')">${item.en}</span>`;
+  }
+  return html;
+}
+
+function statusLabel(id) {
+  const s = state.done[id];
+  if (s === 'perfect') return '✅ 完璧！(3日後)';
+  if (s === 'unsure') return '△ あやしい(明日)';
+  if (s === 'again') return '🔥 もう一回(今日)';
+  return '未学習';
+}
+
+function renderInput() {
+  const list = getFilteredItems();
+  const item = currentItem();
+  document.getElementById('inDay').textContent = `Day ${item.day}`;
+  document.getElementById('inCat').textContent = item.cat;
+  document.getElementById('inDoneBadge').textContent = statusLabel(item.id);
+  document.getElementById('inIdx').textContent = `${(state.idx % list.length) + 1} / ${list.length}`;
+  document.getElementById('inEn').innerHTML = formatEnWithMask(item, 'none');
+  document.getElementById('inJa').textContent = item.ja;
+  const oText = document.getElementById('inOriginText');
+  oText.style.display = state.originOpen ? 'block' : 'none';
+  oText.textContent = item.origin;
+  document.getElementById('inRateBtn').textContent = state.rate.toFixed(2).replace(/\.00$/, '.0') + 'x';
+}
+
+function renderShadow() {
+  const list = getFilteredItems();
+  const item = currentItem();
+  document.getElementById('shDay').textContent = `Day ${item.day}`;
+  document.getElementById('shCat').textContent = item.cat;
+  document.getElementById('shIdx').textContent = `${(state.idx % list.length) + 1} / ${list.length}`;
+  document.getElementById('shEn').innerHTML = formatEnWithMask(item, state.mask);
+  document.getElementById('shJa').textContent = item.ja;
+  document.getElementById('shRateBtn').textContent = state.rate.toFixed(2).replace(/\.00$/, '.0') + 'x';
+  document.getElementById('evalResult').innerHTML = '';
+  document.getElementById('vkInput').value = '';
+  document.getElementById('speechLiveBox').style.display = 'none';
+  document.getElementById('playbackBox').style.display = 'none';
+  ['btnAgain', 'btnUnsure', 'btnPerfect'].forEach(id => document.getElementById(id).classList.remove('recommended'));
+}
+
+function toggleOrigin() {
+  state.originOpen = !state.originOpen;
+  const oText = document.getElementById('inOriginText');
+  oText.style.display = state.originOpen ? 'block' : 'none';
+  oText.textContent = currentItem().origin;
+}
+function setMask(m) {
+  state.mask = m;
+  document.getElementById('shEn').innerHTML = formatEnWithMask(currentItem(), m);
+}
+function moveItem(delta) {
+  stopAllAudio();
+  const list = getFilteredItems();
+  state.idx = (state.idx + delta + list.length) % list.length;
+  renderAll();
+}
+function cycleRate() {
+  const rates = [0.75, 1.0, 1.25];
+  state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
+  const label = state.rate.toFixed(2).replace(/\.00$/, '.0') + 'x';
+  const r1 = document.getElementById('inRateBtn');
+  const r2 = document.getElementById('shRateBtn');
+  if (r1) r1.textContent = label;
+  if (r2) r2.textContent = label;
+}
+function toggleLoop() {
+  state.loop = !state.loop;
+  document.getElementById('shLoopBtn').textContent = state.loop ? '🔁 ON' : '🔁 OFF';
+}
+function clearVkInput() {
+  document.getElementById('vkInput').value = '';
+  document.getElementById('evalResult').innerHTML = '';
+  document.getElementById('vkInput').focus();
+}
+
+function normalize(w) { return w.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+function showEvaluation(spoken) {
+  const item = currentItem();
+  const refWords = item.en.split(/\s+/);
+  const spSet = new Set(spoken.split(/\s+/).map(normalize).filter(Boolean));
+  let matched = 0;
+  const htmlWords = refWords.map(w => {
+    const ok = spSet.has(normalize(w));
+    if (ok) matched++;
+    return `<span class="${ok ? 'word-ok' : 'word-ng'}">${w}</span>`;
+  }).join(' ');
+  const score = Math.round((matched / refWords.length) * 100);
+
+  const targetWords = item.target.split(/\s+/).map(normalize).filter(Boolean);
+  const targetMatched = targetWords.filter(tw => spSet.has(tw)).length;
+  const targetPct = targetWords.length ? Math.round((targetMatched / targetWords.length) * 100) : 100;
+
+  state.scores.push(score);
+  localStorage.setItem('kao_v2_and_scores', JSON.stringify(state.scores));
+
+  ['btnAgain', 'btnUnsure', 'btnPerfect'].forEach(id => document.getElementById(id).classList.remove('recommended'));
+  let verdict = '';
+  if (score >= 90 && targetPct >= 80) {
+    verdict = '🎉 バッチリ！分詞構文も正確に言えています。';
+    document.getElementById('btnPerfect').classList.add('recommended');
+  } else if (score >= 65 && targetPct >= 60) {
+    verdict = '👍 いい感じ！赤字の単語をもう1回声に出しましょう。';
+    document.getElementById('btnUnsure').classList.add('recommended');
+  } else {
+    verdict = '🔥 分詞部分を意識してお手本を聞いて再挑戦！';
+    document.getElementById('btnAgain').classList.add('recommended');
+  }
+
+  buzz(25);
+  document.getElementById('evalResult').innerHTML = `
+    <div class="result-box">
+      <div class="row between" style="margin-bottom:6px;">
+        <div style="font-size:16px;font-weight:800;">
+          全体一致率: <span style="color:${score>=80?'var(--ok)':'var(--warn)'}">${score}%</span>
+        </div>
+        <span class="badge">分詞一致: ${targetPct}%</span>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">${verdict}</div>
+      <div style="margin-bottom:4px;"><strong>照合:</strong> ${htmlWords}</div>
+      <div style="color:var(--muted);font-size:12px;"><strong>認識/入力:</strong> ${spoken}</div>
+    </div>
+  `;
+}
+
+function evaluateVkInput() {
+  const raw = document.getElementById('vkInput').value.trim();
+  if (!raw) {
+    document.getElementById('evalResult').innerHTML = `<div class="warn-box">上の枠をタップして、Gboard等のマイク🎤から英語を入力してください。</div>`;
+    return;
+  }
+  showEvaluation(raw);
+}
+
+function markConfidence(level) {
+  buzz(15);
+  const item = currentItem();
+  state.done[item.id] = level;
+  localStorage.setItem('kao_v2_and_done', JSON.stringify(state.done));
+  moveItem(1);
+}
+
+function startWebSpeechCheck() {
+  stopAllAudio();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const liveBox = document.getElementById('speechLiveBox');
+  if (!SR) {
+    liveBox.style.display = 'block';
+    liveBox.textContent = '⚠️ この環境ではブラウザ直接認識が使えません。上の音声キーボード入力をご利用ください。';
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+  let finalTranscript = '';
+
+  recognition.onstart = () => {
+    isRecognizing = true;
+    liveBox.style.display = 'block';
+    liveBox.textContent = '🎤 聞き取り中... 英語を話してください';
+  };
+  recognition.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalTranscript += e.results[i][0].transcript + ' ';
+      else interim += e.results[i][0].transcript;
+    }
+    liveBox.textContent = '🎤 ' + (finalTranscript + interim).trim();
+  };
+  recognition.onerror = (e) => {
+    isRecognizing = false;
+    liveBox.style.display = 'block';
+    liveBox.textContent = `⚠️ 音声認識エラー (${e.error})。HTTPS接続かマイク許可を確認するか、上の音声キーボード入力をお使いください。`;
+  };
+  recognition.onend = () => {
+    isRecognizing = false;
+    const text = finalTranscript.trim();
+    if (text) {
+      document.getElementById('vkInput').value = text;
+      showEvaluation(text);
+    }
+  };
+  try { recognition.start(); } catch(e) {}
+}
+
+function pickSupportedMime() {
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  const candidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+  return candidates.find(t => MediaRecorder.isTypeSupported(t)) || '';
+}
+async function toggleRecording() {
+  if (isSpeaking) { window.speechSynthesis.cancel(); isSpeaking = false; updatePlayButtons(); }
+  if (isRecognizing && recognition) { try { recognition.stop(); } catch(e) {} isRecognizing = false; }
+  if (isRecording) { stopRecording(); return; }
+  const btn = document.getElementById('btnRec');
+  try {
+    meterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    const mime = pickSupportedMime();
+    mediaRecorder = mime ? new MediaRecorder(meterStream, { mimeType: mime }) : new MediaRecorder(meterStream);
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || mime || 'audio/webm' });
+      if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+      recordedUrl = URL.createObjectURL(blob);
+      const audioEl = document.getElementById('inlineAudio');
+      audioEl.src = recordedUrl;
+      audioEl.load();
+      document.getElementById('playbackBox').style.display = 'block';
+      if (meterStream) { meterStream.getTracks().forEach(t => t.stop()); meterStream = null; }
+      stopMeter();
+    };
+    mediaRecorder.start();
+    isRecording = true;
+    btn.textContent = '⏹ 停止';
+    btn.classList.add('btn-danger');
+    btn.classList.remove('btn-outline');
+    startMeter(meterStream);
+  } catch (err) {
+    alert('マイク録音を開始できませんでした（' + err.name + '）。https:// のURLから開き、マイクを許可してください。');
+  }
+}
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  else if (meterStream) { meterStream.getTracks().forEach(t => t.stop()); meterStream = null; }
+  isRecording = false;
+  const btn = document.getElementById('btnRec');
+  btn.textContent = '🔴 自分の声を録音';
+  btn.classList.remove('btn-danger');
+  btn.classList.add('btn-outline');
+}
+function startMeter(stream) {
+  document.getElementById('meterSection').style.display = 'block';
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  const src = audioCtx.createMediaStreamSource(stream);
+  const analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 256;
+  src.connect(analyser);
+  const data = new Uint8Array(analyser.frequencyBinCount);
+  const bar = document.getElementById('micMeter');
+  function tick() {
+    analyser.getByteFrequencyData(data);
+    const avg = data.reduce((a,b) => a+b, 0) / data.length;
+    bar.style.width = Math.min(100, Math.round(avg * 2.5)) + '%';
+    meterRaf = requestAnimationFrame(tick);
+  }
+  tick();
+}
+function stopMeter() {
+  if (meterRaf) cancelAnimationFrame(meterRaf);
+  if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+  document.getElementById('micMeter').style.width = '0%';
+}
+function playMyRecording() {
+  const audioEl = document.getElementById('inlineAudio');
+  if (!audioEl || !recordedUrl) return;
+  audioEl.currentTime = 0;
+  audioEl.play().catch(e => alert('再生できませんでした: ' + e.message));
+}
+
+function renderQuiz() {
+  const item = currentQuizItem();
+  document.getElementById('quizCat').textContent = item.cat;
+  document.getElementById('quizStreak').textContent = `コンボ: ${state.streak}`;
+  const escaped = item.target.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const promptHtml = item.en.replace(new RegExp(escaped, 'i'), '<span class="highlight-part">________</span>');
+  document.getElementById('quizPrompt').innerHTML = promptHtml;
+  document.getElementById('quizJa').textContent = item.ja;
+  document.getElementById('quizFeedback').innerHTML = '';
+  state.quizAnswered = false;
+  const distractors = ITEMS.filter(x => x.id !== item.id && x.target !== item.target)
+    .sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.target);
+  const opts = [item.target, ...distractors].sort(() => Math.random() - 0.5);
+  document.getElementById('quizOptions').innerHTML = opts.map(o =>
+    `<button class="quiz-opt" onclick="checkQuiz(this, ${JSON.stringify(o).replace(/"/g,'&quot;')})">${o}</button>`
+  ).join('');
+}
+function checkQuiz(btn, chosen) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+  const item = currentQuizItem();
+  if (chosen === item.target) {
+    buzz(25);
+    btn.classList.add('correct');
+    state.streak++;
+    document.getElementById('quizFeedback').innerHTML = `<div class="result-box" style="border-color:var(--ok);background:#f0fdf4;">✅ 正解！ <strong>${item.en}</strong></div>`;
+    speakText(item.en);
+  } else {
+    buzz(50);
+    btn.classList.add('wrong');
+    state.streak = 0;
+    document.querySelectorAll('.quiz-opt').forEach(b => { if (b.textContent === item.target) b.classList.add('correct'); });
+    document.getElementById('quizFeedback').innerHTML = `<div class="result-box" style="border-color:var(--bad);background:#fef2f2;">❌ 正解は <strong>${item.target}</strong><br><small>${item.en}</small></div>`;
+  }
+  document.getElementById('quizStreak').textContent = `コンボ: ${state.streak}`;
+}
+function nextQuiz() {
+  stopAllAudio();
+  const list = getFilteredItems();
+  state.quizIdx = (state.quizIdx + 1) % list.length;
+  renderQuiz();
+}
+
+function renderDash() {
+  const doneIds = Object.keys(state.done);
+  const perfectCount = doneIds.filter(id => state.done[id] === 'perfect').length;
+  document.getElementById('statDone').textContent = doneIds.length;
+  document.getElementById('statPerfect').textContent = perfectCount;
+  const avg = state.scores.length ? Math.round(state.scores.reduce((a,b) => a+b, 0) / state.scores.length) : '-';
+  document.getElementById('statAvg').textContent = avg === '-' ? '-' : avg + '%';
+  document.getElementById('overallBar').style.width = Math.round((doneIds.length / ITEMS.length) * 100) + '%';
+
+  document.getElementById('dayRoadmap').innerHTML = Object.keys(DAY_META).map(d => {
+    const dayItems = ITEMS.filter(x => String(x.day) === d);
+    const doneInDay = dayItems.filter(x => state.done[x.id]).length;
+    return `<div class="day-item" onclick="jumpToDay(${d})">
+      <div><strong>${DAY_META[d].title}</strong><br><small style="color:var(--muted);">${doneInDay} / ${dayItems.length} 完了</small></div>
+      <span class="badge">${Math.round((doneInDay/dayItems.length)*100)}%</span>
+    </div>`;
+  }).join('');
+
+  const cats = ['マーケティング・販促', '生産', '現地法人マネジメント'];
+  document.getElementById('catStats').innerHTML = cats.map(c => {
+    const list = ITEMS.filter(x => x.cat === c);
+    const doneC = list.filter(x => state.done[x.id]).length;
+    return `<div class="row between"><span>${c}</span><strong>${doneC} / ${list.length}</strong></div>`;
+  }).join('');
+}
+function jumpToDay(d) {
+  state.dayFilter = String(d);
+  document.getElementById('daySelect').value = String(d);
+  state.idx = 0;
+  switchTab('input');
+}
+function exportBackup() {
+  const payload = JSON.stringify({ done: state.done, scores: state.scores });
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(payload).then(() => {
+      document.getElementById('backupMsg').textContent = '✅ 履歴データをクリップボードにコピーしました（Google Keep等に貼り付けて保管できます）。';
+    }).catch(() => prompt('以下をコピーして保管してください:', payload));
+  } else {
+    prompt('以下をコピーして保管してください:', payload);
+  }
+}
+function importBackup() {
+  const raw = prompt('コピーしておいた履歴JSONデータを貼り付けてください:');
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed.done) state.done = parsed.done;
+    if (parsed.scores) state.scores = parsed.scores;
+    localStorage.setItem('kao_v2_and_done', JSON.stringify(state.done));
+    localStorage.setItem('kao_v2_and_scores', JSON.stringify(state.scores));
+    renderAll();
+    document.getElementById('backupMsg').textContent = '✅ 履歴データを復元しました！';
+  } catch(e) {
+    alert('JSONの形式が正しくありません。');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
