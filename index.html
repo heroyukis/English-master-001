@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Kao Asia 分詞構文マスター V2-Android Pro（100問＆音声最適化版）</title>
+<title>Kao Asia 分詞構文マスター V2-Android Pro（完全修正版）</title>
 <style>
   :root {
     --primary: #008a5e;
@@ -38,20 +38,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     position: sticky;
     top: 0;
     z-index: 30;
   }
-  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
   .logo {
-    width: 34px; height: 34px; border-radius: 10px;
+    width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
     background: var(--primary); color: #fff; font-weight: 800;
     display: flex; align-items: center; justify-content: center; font-size: 16px;
   }
-  .brand h1 { font-size: 14.5px; margin: 0; line-height: 1.2; }
-  .brand small { font-size: 10.5px; color: var(--muted); }
+  .brand-text { min-width: 0; }
+  .brand h1 {
+    font-size: 14.5px; margin: 0; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand small { font-size: 10.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   select.day-select {
-    min-height: 38px;
+    min-height: 38px; max-width: 140px; flex-shrink: 0;
     padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--primary);
     background: var(--primary-light); color: var(--primary-dark);
     font-weight: 700; font-size: 12px; cursor: pointer;
@@ -82,35 +87,35 @@
   .ja-text { font-size: 14px; color: #334155; margin: 4px 0 10px; line-height: 1.55; font-weight: 500; }
   .toggle-box {
     background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-    padding: 9px 12px; font-size: 12.5px; color: #475569; margin-top: 8px;
+    padding: 9px 12px; font-size: 12.5px; color: #475569; margin-top: 8px; cursor: pointer;
   }
   .btn {
-    min-height: 46px;
-    border: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700;
+    min-height: 44px;
+    border: none; border-radius: 12px; padding: 9px 13px; font-size: 13.5px; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    transition: transform .08s, opacity .15s;
+    transition: transform .08s, opacity .15s; white-space: nowrap;
   }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-danger { background: var(--accent); color: #fff; }
   .btn-secondary { background: #e2e8f0; color: var(--text); }
   .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
-  .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+  .btn-sm { min-height: 38px; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
 
   .player {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #f8fafc; padding: 10px 12px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    background: #f8fafc; padding: 10px; border-radius: 16px;
     border: 1px solid var(--border); margin-top: 10px;
   }
   .play-btn {
-    width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff;
+    width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--primary); color: #fff;
     border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 3px 8px rgba(0, 138, 94, 0.25);
   }
   .play-btn:active { transform: scale(0.95); }
   .rate-btn {
-    min-height: 42px; padding: 8px 12px; border-radius: 999px; background: #fff;
-    border: 1px solid var(--border); font-weight: 700; font-size: 12.5px; cursor: pointer;
+    min-height: 40px; padding: 6px 10px; border-radius: 999px; background: #fff;
+    border: 1px solid var(--border); font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap;
   }
   .audio-status { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
 
@@ -223,7 +228,7 @@
 <header>
   <div class="brand">
     <div class="logo">K</div>
-    <div>
+    <div class="brand-text">
       <h1>Kao Asia 分詞構文マスター</h1>
       <small>V2-Android Pro・100問＋音声最適化</small>
     </div>
@@ -232,7 +237,7 @@
 </header>
 
 <main>
-  <!-- Tab 1: インプット (V2コア) -->
+  <!-- Tab 1: インプット -->
   <section id="tab-input" class="tab-panel active">
     <div class="card">
       <div class="row between">
@@ -263,7 +268,7 @@
     </div>
   </section>
 
-  <!-- Tab 2: 4択クイズ (V2コア) -->
+  <!-- Tab 2: 4択クイズ -->
   <section id="tab-quiz" class="tab-panel">
     <div class="card">
       <div class="row between" style="margin-bottom:8px;">
@@ -282,7 +287,7 @@
     </div>
   </section>
 
-  <!-- Tab 3: シャドウイング＆自己採点 (Android超最適化) -->
+  <!-- Tab 3: シャドウイング＆自己採点 -->
   <section id="tab-shadow" class="tab-panel">
     <div class="card">
       <div class="row between">
@@ -351,7 +356,7 @@
     </div>
   </section>
 
-  <!-- Tab 4: 進捗ダッシュボード (V2コア ＋ バックアップ) -->
+  <!-- Tab 4: 進捗ダッシュボード -->
   <section id="tab-dash" class="tab-panel">
     <div class="card">
       <h2 style="margin:0 0 10px;font-size:16.5px;">📊 7日間100問 進捗ダッシュボード</h2>
@@ -520,6 +525,15 @@ const ITEMS = RAW_ITEMS.map((r, i) => ({
   id: i, day: r[0], cat: r[1], en: r[2], target: r[3], ja: r[4], origin: r[5]
 }));
 
+function safeParse(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
 let state = {
   tab: 'input',
   dayFilter: 'all',
@@ -531,8 +545,8 @@ let state = {
   streak: 0,
   quizIdx: 0,
   quizAnswered: false,
-  done: JSON.parse(localStorage.getItem('kao_v2_and_done') || '{}'),
-  scores: JSON.parse(localStorage.getItem('kao_v2_and_scores') || '[]')
+  done: safeParse('kao_v2_and_done', {}),
+  scores: safeParse('kao_v2_and_scores', [])
 };
 
 let selectedVoice = null;
@@ -661,24 +675,28 @@ function toggleSpeakCurrent() {
 
 function init() {
   const sel = document.getElementById('daySelect');
-  sel.innerHTML =
-    '<option value="all">全100問</option>' +
-    '<option value="review">🔥 要復習のみ</option>' +
-    Object.keys(DAY_META).map(d => `<option value="${d}">Day ${d} (${DAY_META[d].count}問)</option>`).join('');
-  sel.onchange = () => {
-    state.dayFilter = sel.value;
-    state.idx = 0;
-    state.quizIdx = 0;
-    renderAll();
-  };
+  if (sel) {
+    sel.innerHTML =
+      '<option value="all">全100問</option>' +
+      '<option value="review">🔥 要復習のみ</option>' +
+      Object.keys(DAY_META).map(d => `<option value="${d}">Day ${d} (${DAY_META[d].count}問)</option>`).join('');
+    sel.onchange = () => {
+      state.dayFilter = sel.value;
+      state.idx = 0;
+      state.quizIdx = 0;
+      renderAll();
+    };
+  }
 
   const vkInput = document.getElementById('vkInput');
-  vkInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      evaluateVkInput();
-    }
-  });
+  if (vkInput) {
+    vkInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        evaluateVkInput();
+      }
+    });
+  }
 
   renderAll();
 }
@@ -688,20 +706,30 @@ function switchTab(name) {
   state.tab = name;
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  document.getElementById('nav-' + name).classList.add('active');
+  const tp = document.getElementById('tab-' + name);
+  const nb = document.getElementById('nav-' + name);
+  if (tp) tp.classList.add('active');
+  if (nb) nb.classList.add('active');
   renderAll();
 }
 
 function renderAll() {
-  if (state.tab === 'input') renderInput();
-  if (state.tab === 'quiz') renderQuiz();
-  if (state.tab === 'shadow') renderShadow();
-  if (state.tab === 'dash') renderDash();
+  try {
+    if (state.tab === 'input') renderInput();
+    if (state.tab === 'quiz') renderQuiz();
+    if (state.tab === 'shadow') renderShadow();
+    if (state.tab === 'dash') renderDash();
+  } catch (err) {
+    console.error('renderAll error:', err);
+  }
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function formatEnWithMask(item, maskMode) {
-  const escaped = item.target.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const escaped = escapeRegExp(item.target);
   let html = item.en.replace(new RegExp(escaped, 'i'), m => {
     const cls = maskMode === 'part' ? 'highlight-part masked' : 'highlight-part';
     return `<span class="${cls}" onclick="this.classList.remove('masked')">${m}</span>`;
@@ -805,7 +833,7 @@ function showEvaluation(spoken) {
   const targetPct = targetWords.length ? Math.round((targetMatched / targetWords.length) * 100) : 100;
 
   state.scores.push(score);
-  localStorage.setItem('kao_v2_and_scores', JSON.stringify(state.scores));
+  try { localStorage.setItem('kao_v2_and_scores', JSON.stringify(state.scores)); } catch(e) {}
 
   ['btnAgain', 'btnUnsure', 'btnPerfect'].forEach(id => document.getElementById(id).classList.remove('recommended'));
   let verdict = '';
@@ -849,7 +877,7 @@ function markConfidence(level) {
   buzz(15);
   const item = currentItem();
   state.done[item.id] = level;
-  localStorage.setItem('kao_v2_and_done', JSON.stringify(state.done));
+  try { localStorage.setItem('kao_v2_and_done', JSON.stringify(state.done)); } catch(e) {}
   moveItem(1);
 }
 
@@ -977,7 +1005,7 @@ function renderQuiz() {
   const item = currentQuizItem();
   document.getElementById('quizCat').textContent = item.cat;
   document.getElementById('quizStreak').textContent = `コンボ: ${state.streak}`;
-  const escaped = item.target.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const escaped = escapeRegExp(item.target);
   const promptHtml = item.en.replace(new RegExp(escaped, 'i'), '<span class="highlight-part">________</span>');
   document.getElementById('quizPrompt').innerHTML = promptHtml;
   document.getElementById('quizJa').textContent = item.ja;
@@ -1077,3 +1105,5 @@ init();
 </script>
 </body>
 </html>
+index.html
+「index.html」を表示しています。
